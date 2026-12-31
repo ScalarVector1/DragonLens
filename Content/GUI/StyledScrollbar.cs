@@ -52,7 +52,7 @@ namespace DragonLens.Content.GUI
 			Vector2 mousePosition = UserInterface.ActiveInstance.MousePosition;
 			bool isHoveringOverHandle = _isHoveringOverHandle;
 			_isHoveringOverHandle = base.IsMouseHovering && handleRectangle.Contains(new Point((int)mousePosition.X, (int)mousePosition.Y));
-			if (!isHoveringOverHandle && _isHoveringOverHandle && Main.hasFocus)
+			if (!isHoveringOverHandle && _isHoveringOverHandle && Main.instance.IsActive)
 			{
 				SoundEngine.PlaySound(12);
 			}

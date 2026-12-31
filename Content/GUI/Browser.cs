@@ -437,9 +437,7 @@ namespace DragonLens.Content.GUI
 			{
 				GUIHelper.DrawOutline(spriteBatch, GetDimensions().ToRectangle(), ThemeHandler.ButtonColor.InvertColor());
 				HandleText();
-
-				// draw ime panel, note that if there's no composition string then it won't draw anything
-				Main.instance.DrawWindowsIMEPanel(GetDimensions().Position());
+				GUIHelper.SetIMEPanelAnchor(GetDimensions().ToRectangle());
 			}
 
 			Vector2 pos = GetDimensions().Position() + Vector2.One * 4;

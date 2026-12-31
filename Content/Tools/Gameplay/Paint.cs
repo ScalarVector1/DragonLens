@@ -30,7 +30,7 @@ namespace DragonLens.Content.Tools.Gameplay
 		public override void Load()
 		{
 			// Load the structure queue to generate images
-			new PreviewRenderQueue().Load(Mod);
+			Mod.AddContent<PreviewRenderQueue>();
 		}
 
 		public override void OnActivate()
@@ -209,7 +209,7 @@ namespace DragonLens.Content.Tools.Gameplay
 
 			Utils.DrawBorderStringBig(spriteBatch, Paint.GetTextValue("DisplayName"), basePos + new Vector2(icon.Width + 24, 16), Color.White, 0.45f);
 
-			if (structure != null && !selecting)
+			if (structure?.preview.preview is { IsDisposed: false } texture && !selecting)
 			{
 				spriteBatch.End();
 				spriteBatch.Begin(default, default, default, default, Main.Rasterizer, default, Main.GameViewMatrix.TransformationMatrix);
@@ -218,7 +218,7 @@ namespace DragonLens.Content.Tools.Gameplay
 
 				GUIHelper.DrawOutline(Main.spriteBatch, new Rectangle((int)pos2.X - 4, (int)pos2.Y - 4, structure.preview.Width + 8, structure.preview.Height + 8), Color.Red);
 
-				Main.spriteBatch.Draw(structure.preview.preview, pos2, Color.White * 0.5f);
+				Main.spriteBatch.Draw(texture, pos2, Color.White * 0.5f);
 
 				spriteBatch.End();
 				spriteBatch.Begin(default, default, default, default, default, default, Main.UIScaleMatrix);
@@ -257,13 +257,7 @@ namespace DragonLens.Content.Tools.Gameplay
 			this.parent = parent;
 			strucutre = structureData;
 
-			// StructurePreview constructor requires a spritebatch to be active
-			Main.spriteBatch.Begin();
-
 			preview = new(Paint.GetTextValue("TempStructure", strucutre.GetHashCode()), structureData);
-
-			// End the spritebatch after the preview is created
-			Main.spriteBatch.End();
 
 			Width.Set(140, 0);
 			Height.Set(140, 0);

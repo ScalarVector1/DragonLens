@@ -2,7 +2,7 @@
 	<Import Project="..\tModLoader.targets" />
 	<PropertyGroup>
 		<AssemblyName>DragonLens</AssemblyName>
-		<TargetFramework>net8.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<LangVersion>preview</LangVersion>
 	</PropertyGroup>
 	<PropertyGroup>
@@ -36,4 +36,28 @@
 			<HintPath>lib\StructureHelper.dll</HintPath>
 		</Reference>
 	</ItemGroup>
+	
+<ItemGroup>
+    <PackageReference Include="AssGen" OutputItemType="Analyzer" ReferenceOutputAssembly="false" Version="3.0.1" />
+  </ItemGroup>
+  <UsingTask TaskName="WriteToAssConfig" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceFile ParameterType="System.String" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var config = File.ReadAllText(SourceFile).TrimEnd();
+        File.WriteAllText(OutputFile, config.Replace('/', '\\'));
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PrepareAss" BeforeTargets="CoreCompile" Condition="'$(OS)' == 'Windows_NT'"
+          Inputs="AssGenConfig.txt;$(MSBuildProjectFullPath)" Outputs="$(IntermediateOutputPath)AssGenConfig.txt">
+    <WriteToAssConfig SourceFile="$(MSBuildProjectDirectory)/AssGenConfig.txt" OutputFile="$(IntermediateOutputPath)AssGenConfig.txt" />
+    <ItemGroup>
+      <AdditionalFiles Remove="AssGenConfig.txt" />
+      <AdditionalFiles Include="$(IntermediateOutputPath)AssGenConfig.txt" />
+    </ItemGroup>
+  </Target>
 </Project>

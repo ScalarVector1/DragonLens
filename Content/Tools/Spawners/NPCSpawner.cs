@@ -72,7 +72,7 @@ namespace DragonLens.Content.Tools.Spawners
 					continue;
 
 				var npc = new NPC();
-				npc.SetDefaults_ForNetId(k, 1);
+				npc.SetDefaults_ForNetId(k, default, 1f);
 				npc.netID = k;
 
 				buttons.Add(new NPCButton(npc, this));

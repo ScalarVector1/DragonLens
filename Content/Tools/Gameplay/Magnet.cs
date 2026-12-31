@@ -107,16 +107,16 @@ namespace DragonLens.Content.Tools.Gameplay
 		{
 			if (Magnet.active && PermissionHandler.CanUseTools(Player))
 			{
-				foreach (Item item in Main.item)
+				foreach (WorldItem item in Main.ActiveItems)
 				{
 					item.Center = Player.Center;
 				}
 			}
 			else if (Magnet.voidActive && PermissionHandler.CanUseTools(Player))
 			{
-				foreach (Item item in Main.item)
+				foreach (WorldItem item in Main.ActiveItems)
 				{
-					item.active = false;
+					item.TurnToAir();
 				}
 			}
 		}
