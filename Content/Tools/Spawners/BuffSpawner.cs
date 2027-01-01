@@ -21,6 +21,11 @@ namespace DragonLens.Content.Tools.Spawners
 	{
 		public override string IconKey => "BuffSpawner";
 
+		internal static bool IsValidBuff(int type)
+		{
+			return type > 0 && type < BuffLoader.BuffCount && (type >= BuffID.Count || BuffID.Search.ContainsId(type));
+		}
+
 		public override void SendPacket(BinaryWriter writer)
 		{
 			writer.WriteVector2(Main.MouseWorld);
@@ -34,7 +39,7 @@ namespace DragonLens.Content.Tools.Spawners
 			int type = reader.ReadInt32();
 			int duration = reader.ReadInt32();
 
-			if (type <= 0 || type >= BuffLoader.BuffCount)
+			if (!IsValidBuff(type))
 			{
 				ModLoader.GetMod("DragonLens").Logger.Warn(
 					$"BuffSpawner: invalid buff type {type} (BuffCount={BuffLoader.BuffCount}) from sender {sender}. Ignoring.");
@@ -120,7 +125,8 @@ namespace DragonLens.Content.Tools.Spawners
 			// doesn't exist). ObsidianSkin is the first buff in the game (`1`).
 			for (int k = 1; k < BuffLoader.BuffCount; k++)
 			{
-				buttons.Add(new BuffButton(k, this));
+				if (BuffSpawner.IsValidBuff(k))
+					buttons.Add(new BuffButton(k, this));
 			}
 
 			grid.AddRange(buttons);
@@ -129,7 +135,7 @@ namespace DragonLens.Content.Tools.Spawners
 		public override void SetupFilters(FilterPanel filters)
 		{
 			filters.AddSeperator("Tools.BuffSpawner.FilterCategories.Mod");
-			filters.AddFilter(new Filter(Assets.Filters.Vanilla, "Tools.BuffSpawner.Filters.Vanilla", n => !(n is BuffButton && (n as BuffButton).type <= BuffID.Count)) { isModFilter = true });
+			filters.AddFilter(new Filter(Assets.Filters.Vanilla, "Tools.BuffSpawner.Filters.Vanilla", n => n is not BuffButton button || button.type >= BuffID.Count) { isModFilter = true });
 
 			foreach (Mod mod in ModLoader.Mods.Where(n => n.GetContent<ModBuff>().Count() > 0))
 			{
@@ -195,7 +201,7 @@ namespace DragonLens.Content.Tools.Spawners
 
 		public override void Draw(SpriteBatch spriteBatch)
 		{
-			if (selected <= 0 || selected >= BuffLoader.BuffCount)
+			if (!BuffSpawner.IsValidBuff(selected))
 			{
 				selected = -1;
 			}

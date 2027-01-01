@@ -189,14 +189,11 @@ namespace DragonLens.Content.Tools.Visualization
 			{
 				var list = new List<Rectangle>();
 
-				foreach (Item item in Main.item)
+				foreach (WorldItem item in Main.ActiveItems)
 				{
-					if (item.active)
-					{
-						Rectangle box = item.Hitbox;
-						box.Offset((-Main.screenPosition).ToPoint());
-						list.Add(box);
-					}
+					Rectangle box = item.Hitbox;
+					box.Offset((-Main.screenPosition).ToPoint());
+					list.Add(box);
 				}
 
 				return list;

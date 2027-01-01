@@ -13,6 +13,16 @@ namespace DragonLens.Helpers
 {
 	internal static class GUIHelper
 	{
+		public static void SetIMEPanelAnchor(Rectangle field)
+		{
+			Main.instance.SetIMEPanelAnchor(new Vector2(field.Left, field.Bottom + 32), 0f);
+		}
+
+		public static bool IsEntityActive(Entity entity)
+		{
+			return entity is NPC { active: true } or Projectile { active: true } or Player { active: true };
+		}
+
 		/// <summary>
 		/// Draws a simple box in the style of the DragonLens GUI.
 		/// </summary>
